@@ -1,3 +1,5 @@
+Production-style implementation of a local RAG agent focusing on scalability, reliability, and modular architecture.
+
 # Local RAG Agent
 
 It can:
