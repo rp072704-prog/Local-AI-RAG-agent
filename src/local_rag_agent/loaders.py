@@ -38,6 +38,8 @@ IGNORED_PARTS = {
     "build",
 }
 
+MAX_FILE_SIZE = 5 * 1024 * 1024  # 5MB
+
 
 def normalize_source_path(path: Path | str) -> str:
     return str(Path(path).expanduser().resolve())
@@ -60,8 +62,18 @@ def discover_documents(root: Path | str) -> list[Path]:
             continue
         if any(part in IGNORED_PARTS or part.startswith(".") for part in path.parts):
             continue
-        if is_supported_text_file(path):
+        if not is_supported_text_file(path):
+            continue
+
+        try:
+            size = path.stat().st_size
+            if size == 0:
+                continue
+            if size > MAX_FILE_SIZE:
+                continue
             documents.append(path)
+        except OSError:
+            continue
     return documents
 
 
