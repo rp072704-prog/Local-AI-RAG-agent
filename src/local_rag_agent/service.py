@@ -44,6 +44,11 @@ class LocalRAGAgent:
         if path_obj.is_file():
             paths = [path_obj] if paths else []
 
+        if not paths:
+            logger.warning("No documents found at %s", path_obj)
+            return result
+
+        logger.info("Starting ingestion of %d files from %s", len(paths), path_obj)
         for file_path in paths:
             result.files_processed += 1
             try:
@@ -66,6 +71,13 @@ class LocalRAGAgent:
             except Exception as exc:
                 logger.exception("Failed to ingest %s", file_path)
                 result.skipped_files.append(f"{file_path} ({exc})")
+
+        logger.info(
+            "Ingestion complete: %d/%d files indexed, %d chunks created",
+            result.files_indexed,
+            result.files_processed,
+            result.chunks_indexed,
+        )
         return result
 
     def ask(self, question: str, top_k: int | None = None) -> Answer:
