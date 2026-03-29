@@ -1,7 +1,5 @@
 # Local RAG Agent
 
-This project turns the provided n8n workflow into a Python package for local RAG experiments.
-
 It can:
 
 - ingest files from a folder
