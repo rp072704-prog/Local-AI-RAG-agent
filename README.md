@@ -2,15 +2,15 @@ A local RAG agent for indexing files and answering questions from retrieved cont
 
 # Local RAG Agent
 
-It can:
+What it does:
 
 - ingest files from a folder
 - chunk the text
 - generate embeddings
 - store vectors in SQLite or Qdrant
 - answer questions from retrieved context
-- use Ollama when available
-- fall back to local behavior when external services are unavailable
+- use Ollama when it's available
+- fall back to local behavior when those services aren't available
 
 ## Architecture
 
@@ -70,7 +70,7 @@ python -m local_rag_agent chat
 
 ## Web UI
 
-Start the FastAPI app:
+Run the FastAPI app:
 
 ```bash
 python -m local_rag_agent web
@@ -120,11 +120,11 @@ Query:
 What does the project do?
 ```
 
-Example response:
+Example answer:
 
 ```text
-The project ingests files, chunks the text, creates embeddings, stores them in a vector
-store, and answers questions using retrieved context.
+It reads files, chunks the text, creates embeddings, stores them in SQLite or Qdrant,
+and answers questions from retrieved context.
 
 Sources:
 1. system_overview.md#1
@@ -161,7 +161,7 @@ ollama pull llama3.1
 ollama pull nomic-embed-text
 ```
 
-If Ollama or Qdrant are unavailable, the project uses local hashing embeddings and SQLite.
+If Ollama or Qdrant aren't available, it falls back to local hashing embeddings and SQLite.
 
 ## Project structure
 
