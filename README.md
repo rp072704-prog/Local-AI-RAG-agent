@@ -181,6 +181,36 @@ src/local_rag_agent/
     qdrant.py       # Qdrant HTTP adapter
 ```
 
+## Troubleshooting
+
+### Connection Issues (Ollama)
+If you see "Connection refused" errors:
+- Ensure Ollama is running (`ollama serve`)
+- Check `OLLAMA_BASE_URL` in your `.env` (default is `http://localhost:11434`)
+- Pull the required models first: `ollama pull llama3.1` and `ollama pull nomic-embed-text`
+
+### Ingestion Errors
+If files are being skipped:
+- Check file sizes (only files < 5MB are indexed by default)
+- Ensure the file extension is supported (see `loaders.py` for the list)
+- Verify read permissions for the target folder
+
+## Example Scenes
+
+### 1. Developer Docs Assistant
+Index your local clone of a library's documentation:
+```bash
+lrag index ./docs/react-native
+```
+Then ask: "How do I implement custom deep links in Android?"
+
+### 2. Personal Knowledge Base
+Index your vault of Obsidian/Markdown notes:
+```bash
+lrag index ~/Documents/Notes
+```
+Then ask: "What were my main takeaways from the project retrospective last month?"
+
 ## Run tests
 
 ```bash
