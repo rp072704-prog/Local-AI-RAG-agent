@@ -1,4 +1,4 @@
-Production-style implementation of a local RAG agent focusing on scalability, reliability, and modular architecture.
+A local RAG agent for indexing files and answering questions from retrieved context.
 
 # Local RAG Agent
 
