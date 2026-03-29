@@ -10,6 +10,30 @@ It can:
 - use Ollama when available
 - fall back to local behavior when external services are unavailable
 
+## Architecture
+
+```mermaid
+flowchart LR
+  A[Files or folder] --> B[Loader]
+  B --> C[Chunker]
+  C --> D[Embeddings]
+  D --> E[(SQLite or Qdrant)]
+  E --> F[Retriever]
+  F --> G[Answer generator]
+  G --> H[CLI or Web UI]
+```
+
+## Flow
+
+`ingest -> chunk -> embed -> store -> retrieve -> answer`
+
+1. `ingest`: read files from a folder or a single file.
+2. `chunk`: split the source text into overlapping chunks.
+3. `embed`: convert each chunk into a vector.
+4. `store`: save chunks and vectors in SQLite or Qdrant.
+5. `retrieve`: find the most relevant chunks for a question.
+6. `answer`: generate a response from the retrieved context.
+
 ## Quickstart
 
 1. Create a virtual environment and install the package:
@@ -51,6 +75,57 @@ python -m local_rag_agent web
 ```
 
 Then open `http://127.0.0.1:8000` in a browser.
+
+## CLI Demo
+
+Index the sample docs:
+
+```bash
+python -m local_rag_agent index examples/sample_docs
+```
+
+Check the current index:
+
+```bash
+python -m local_rag_agent stats
+```
+
+Ask a question:
+
+```bash
+python -m local_rag_agent ask "What does the project do?"
+```
+
+Open an interactive chat:
+
+```bash
+python -m local_rag_agent chat
+```
+
+Start the web app:
+
+```bash
+python -m local_rag_agent web
+```
+
+## Example Query
+
+Query:
+
+```text
+What does the project do?
+```
+
+Example response:
+
+```text
+The project ingests files, chunks the text, creates embeddings, stores them in a vector
+store, and answers questions using retrieved context.
+
+Sources:
+1. system_overview.md#1
+2. engineering_playbook.md#1
+```
 
 ## Configuration
 
