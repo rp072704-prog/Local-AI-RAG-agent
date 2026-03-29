@@ -76,6 +76,8 @@ python -m local_rag_agent web
 
 Then open `http://127.0.0.1:8000` in a browser.
 
+![Web UI](assets/web-ui.png)
+
 ## CLI Demo
 
 Index the sample docs:
