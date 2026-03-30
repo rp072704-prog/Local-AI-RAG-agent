@@ -4,13 +4,11 @@ A local RAG agent for indexing files and answering questions from retrieved cont
 
 What it does:
 
-- ingest files from a folder
-- chunk the text
-- generate embeddings
-- store vectors in SQLite or Qdrant
-- answer questions from retrieved context
-- use Ollama when it's available
-- fall back to local behavior when those services aren't available
+- **Multi-Workspace Management**: Index and switch between multiple local knowledge bases.
+- **Persistent Chat History**: All conversations and sessions are saved to a local SQLite database.
+- **Built-in Web Dashboard**: A premium React-based UI for managing data and chatting.
+- **Smart Context Retrieval**: Chunks text and uses vector search to find relevant information.
+- **AI Integration**: Uses Ollama for local LLM power or falls back to local synthesis.
 
 ## Architecture
 
@@ -19,10 +17,12 @@ flowchart LR
   A[Files or folder] --> B[Loader]
   B --> C[Chunker]
   C --> D[Embeddings]
-  D --> E[(SQLite or Qdrant)]
-  E --> F[Retriever]
-  F --> G[Answer generator]
-  G --> H[CLI or Web UI]
+  D --> E[(Vector Store)]
+  F[User UI] --> G[API Layer]
+  G --> H[(SQLite DB)]
+  H <--> G
+  G <--> E
+  G --> I[LLM / Ollama]
 ```
 
 ## Flow
@@ -68,15 +68,20 @@ python -m local_rag_agent ask "What does the project do?"
 python -m local_rag_agent chat
 ```
 
-## Web UI
+## Web Dashboard
 
-Run the FastAPI app:
+The new fullstack dashboard is built with **FastAPI** and **React + Tailwind CSS**. It provides a glassmorphic interface for:
+- Creating and managing multiple **Workspaces**.
+- Viewing real-time document indexing progress.
+- Engaging in persistent **Chat Sessions** with source citations.
+
+To run the web app:
 
 ```bash
 python -m local_rag_agent web
 ```
 
-Then open `http://127.0.0.1:8000` in a browser.
+Then open `http://127.0.0.1:8000` in your browser.
 
 ![Web UI](assets/web-ui.png)
 
