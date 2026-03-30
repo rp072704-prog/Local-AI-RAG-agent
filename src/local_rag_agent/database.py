@@ -1,4 +1,4 @@
-from __future__ import annotations
+
 
 from datetime import datetime, timezone
 from pathlib import Path
@@ -14,7 +14,7 @@ class Project(SQLModel, table=True):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     last_indexed_at: Optional[datetime] = None
     
-    sessions: list["ChatSession"] = Relationship(back_populates="project")
+    sessions: List["ChatSession"] = Relationship(back_populates="project")
 
 class ChatSession(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
@@ -23,7 +23,7 @@ class ChatSession(SQLModel, table=True):
     created_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
     
     project: Project = Relationship(back_populates="sessions")
-    messages: list["ChatMessage"] = Relationship(back_populates="session")
+    messages: List["ChatMessage"] = Relationship(back_populates="session")
 
 class ChatMessage(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
