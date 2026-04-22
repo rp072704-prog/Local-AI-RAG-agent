@@ -1,0 +1,4 @@
+INFO:     Will watch for changes in these directories: ['C:\\Users\\rohit\\Desktop\\all python projects\\local Ai rag agent']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [26672] using WatchFiles
+ERROR:    Error loading ASGI app. Attribute "app" not found in module "local_rag_agent.web".
